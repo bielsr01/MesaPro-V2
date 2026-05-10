@@ -1,4 +1,4 @@
-import { ChefHat, LayoutDashboard, ShoppingBag, UtensilsCrossed, Settings, Store, Printer, Plug, ChevronDown, Users, Megaphone, Ticket, Award, Send, ClipboardList, Package, Receipt, Bike } from "lucide-react";
+import { ChefHat, LayoutDashboard, ShoppingBag, UtensilsCrossed, Settings, Store, Printer, Plug, ChevronDown, Users, Megaphone, Ticket, Award, Send, ClipboardList, Package, Receipt, Bike, Wallet } from "lucide-react";
 import { useState } from "react";
 import {
   Sidebar,
@@ -31,6 +31,7 @@ export type DashboardView =
   | "settings:printers"
   | "settings:integrations"
   | "supply-orders"
+  | "income-expenses"
   | "expenses";
 
 const mainItems: { id: DashboardView; title: string; icon: any }[] = [
@@ -197,6 +198,17 @@ export function AppSidebar({
                 >
                   <Package className="h-4 w-4" />
                   <span>Pedido de Insumos</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={active === "income-expenses"}
+                  onClick={() => onChange("income-expenses")}
+                  tooltip="Receitas / Despesas"
+                >
+                  <Wallet className="h-4 w-4" />
+                  <span>Receitas / Despesas</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
 
